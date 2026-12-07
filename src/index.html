@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Wiki</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon"> Wiki
+           Me</div>
+        <div><strong>Personal Wiki</strong><small>YOUR KNOWLEDGE BASE</small></div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button id="new-folder" class="secondary">＋ Folder</button>
+        <button id="new-note" class="primary">＋ Note</button>
+      </div>
+
+      <div class="tree-heading">
+        <span>LIBRARY</span>
+        <button id="refresh-tree" class="icon-button" title="Refresh">↻</button>
+      </div>
+      <div id="tree" class="tree" role="tree"></div>
+
+      <div class="sidebar-footer">
+        <button id="choose-root" class="secondary full-width">Choose wiki folder</button>
+        <div id="root-label" class="root-label"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div id="breadcrumb" class="breadcrumb">Your wiki</div>
+        <div class="top-actions">
+          <button id="delete-item" class="danger" disabled>
+            Delete
+          </button>
+
+          <span id="save-status" class="save-status">Ready</span>
+
+          <button id="save-note" class="primary" disabled>
+            Save note
+          </button>
+        </div>
+      </header>
+
+      <section id="welcome" class="welcome">
+        <div class="welcome-mark">❦</div>
+        <h1>Your personal wiki</h1>
+        <p>Capture ideas, organize information, and build your own knowledge base.</p>
+        <div class="welcome-actions">
+          <button id="welcome-new-note" class="primary">Create a note</button>
+          <button id="welcome-new-folder" class="secondary">Create a folder</button>
+        </div>
+        <div class="welcome-hint">Choose a note from the sidebar or create something new.</div>
+      </section>
+
+      <section id="editor-view" class="editor-view hidden">
+        <div class="editor-heading">
+          <input id="note-title" class="title-input" placeholder="Untitled note" maxlength="120">
+          <div id="note-location" class="note-location"></div>
+        </div>
+        <div class="toolbar" role="toolbar" aria-label="Text formatting">
+          <select id="block-format" aria-label="Text style">
+            <option value="p">Paragraph</option>
+            <option value="h1">Heading 1</option>
+            <option value="h2">Heading 2</option>
+            <option value="h3">Heading 3</option>
+            <option value="blockquote">Quote</option>
+          </select>
+          <span class="toolbar-divider"></span>
+          <button data-command="bold" title="Bold"><b>B</b></button>
+          <button data-command="italic" title="Italic"><i>I</i></button>
+          <button data-command="underline" title="Underline"><u>U</u></button>
+          <span class="toolbar-divider"></span>
+          <button data-command="insertUnorderedList" title="Bulleted list">• List</button>
+          <button data-command="insertOrderedList" title="Numbered list">1. List</button>
+          <button id="add-link" title="Insert link">Link</button>
+          <span class="toolbar-divider"></span>
+          <button data-command="undo" title="Undo">↶</button>
+          <button data-command="redo" title="Redo">↷</button>
+        </div>
+        <div id="editor" class="editor" contenteditable="true" spellcheck="true"
+             data-placeholder="Start writing, or paste a large block of text here..."></div>
+        <div class="editor-footer">
+          <span>Rich text · HTML note</span>
+          <span id="word-count">0 words</span>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="folder-dialog" class="app-dialog">
+    <form id="folder-form">
+      <h2>Create a folder</h2>
+
+      <label for="folder-name">Folder name</label>
+      <input
+        id="folder-name"
+        type="text"
+        placeholder="Enter folder name..."
+        required
+        maxlength="120"
+      />
+
+      <div class="dialog-actions">
+        <button type="button" id="cancel-folder" class="secondary">
+          Cancel
+        </button>
+
+        <button type="submit" class="primary">
+          Create folder
+        </button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" class="app-dialog">
+    <form id="delete-form">
+      <h2>Confirm deletion</h2>
+
+      <p id="delete-message">
+        Are you sure you want to delete this item?
+      </p>
+
+      <div class="dialog-actions">
+        <button
+          type="button"
+          id="cancel-delete"
+          class="secondary"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="danger"
+        >
+          Delete permanently
+        </button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "wiki",
+  "version": "1.0.0",
+  "description": "personal wiki app",
+  "keywords": [
+    "wiki"
+  ],
+  "homepage": "https://github.com/Courey/wiki#readme",
+  "bugs": {
+    "url": "https://github.com/Courey/wiki/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Courey/wiki.git"
+  },
+  "license": "ISC",
+  "author": "Courey Elliott",
+  "type": "commonjs",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "test"
+  }
+}
